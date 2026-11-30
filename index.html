@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
+ <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5c3f">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ශාලා වෙන්කිරීම් පද්ධතිය</title>
@@ -1039,6 +1041,15 @@ form.officerName.value = HALLS['mahaweli'].defaultOfficer;
 renderList(); renderStrip(); showAvail(ymd(new Date()));
 pullCloudState(true);
 setInterval(()=> pullCloudState(true), 10000);
+</script>
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('SW registered!', reg))
+        .catch(err => console.log('SW registration failed!', err));
+    });
+  }
 </script>
 </body>
 </html>
